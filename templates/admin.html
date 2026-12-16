@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — QuizMaster{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-head">
+    <div>
+      <span class="section-tag">ADMIN CONTROL PANEL</span>
+      <h1>Quiz &amp; Question Management</h1>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href="{{ url_for('leaderboard') }}" class="btn btn-outline">Leaderboard</a>
+      <a href="{{ url_for('create_quiz') }}" class="btn btn-lime">+ Create New Quiz</a>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom: 30px;">
+    <div class="card stat-card">
+      <div class="stat-label">Total Quizzes</div>
+      <div class="stat-value">{{ quizzes|length }}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Total Questions</div>
+      <div class="stat-value">{{ total_questions }}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Registered Students</div>
+      <div class="stat-value">{{ total_students }}</div>
+    </div>
+    <div class="card stat-card card-sage">
+      <div class="stat-label">Submitted Attempts</div>
+      <div class="stat-value">{{ total_attempts }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+      <div>
+        <span class="section-tag" style="margin-bottom: 4px;">QUIZ CATALOG</span>
+        <h2 style="margin: 0;">All Quizzes</h2>
+      </div>
+    </div>
+
+    {% if quizzes %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Quiz Title</th>
+              <th>Subject</th>
+              <th>Duration</th>
+              <th>Questions</th>
+              <th>Attempts</th>
+              <th>Status</th>
+              <th>Manage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for qz in quizzes %}
+              <tr>
+                <td><strong>{{ qz.title }}</strong></td>
+                <td><span class="badge badge-olive">{{ qz.subject_name }}</span></td>
+                <td>{{ qz.duration_minutes }} min</td>
+                <td><strong>{{ qz.question_count }}</strong></td>
+                <td>{{ qz.attempt_count }}</td>
+                <td>
+                  {% if qz.is_active %}
+                    <span class="badge badge-dark">Active</span>
+                  {% else %}
+                    <span class="badge badge-muted">Paused</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <a href="{{ url_for('manage_questions', quiz_id=qz.id) }}" class="btn btn-olive btn-sm">
+                      Questions ({{ qz.question_count }})
+                    </a>
+                    <form method="POST" action="{{ url_for('toggle_quiz', quiz_id=qz.id) }}" style="margin: 0;">
+                      <button type="submit" class="btn btn-outline btn-sm">
+                        {{ 'Pause' if qz.is_active else 'Activate' }}
+                      </button>
+                    </form>
+                    <form method="POST" action="{{ url_for('delete_quiz', quiz_id=qz.id) }}" style="margin: 0;" onsubmit="return confirm('Delete this quiz and its attempts?');">
+                      <button type="submit" class="btn btn-danger-outline btn-sm">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="margin: 0; color: var(--text-muted);">No quizzes created yet. Click "+ Create New Quiz" to add your first quiz.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

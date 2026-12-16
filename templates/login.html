@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Sign In — QuizMaster{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <div class="card">
+    <span class="section-tag">WELCOME BACK</span>
+    <h1 style="margin: 0 0 6px; font-size: 1.85rem;">Sign in to QuizMaster</h1>
+    <p style="margin: 0 0 24px; color: var(--text-muted);">Access your quizzes, results, or admin workspace.</p>
+
+    <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" placeholder="Enter your password" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In →</button>
+    </form>
+
+    <div class="demo-box">
+      <strong>Localhost Quick Demo Accounts</strong>
+      <div style="color: var(--text-muted); margin-top: 4px;">
+        Click below to autofill demo credentials and explore immediately:
+      </div>
+      <div class="demo-btn-row">
+        <button type="button" class="btn btn-olive btn-sm" onclick="fillDemo('student@quizmaster.local', 'Student@1234')">
+          Fill Student Demo
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fillDemo('admin@quizmaster.local', 'Admin@1234')">
+          Fill Admin Demo
+        </button>
+      </div>
+    </div>
+
+    <p style="text-align: center; margin: 20px 0 0; font-size: 0.92rem; color: var(--text-muted);">
+      New student? <a href="{{ url_for('register') }}" style="color: var(--olive-dark); font-weight: 700;">Create an account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function fillDemo(email, password) {
+    document.getElementById("email").value = email;
+    document.getElementById("password").value = password;
+  }
+</script>
+{% endblock %}

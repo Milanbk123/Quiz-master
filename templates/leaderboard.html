@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — QuizMaster{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 32px; margin-bottom: 44px;">
+  <div class="page-head" style="margin-top: 0;">
+    <div>
+      <span class="section-tag">PROGRESS VISIBILITY</span>
+      <h1>Student Leaderboard</h1>
+      <p style="margin: 4px 0 0; color: var(--text-muted);">Top performers ranked by total points earned across completed quizzes.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">← Back to Dashboard</a>
+  </div>
+
+  {% if rows %}
+    <div class="podium-grid">
+      {% for r in rows[:3] %}
+        <div class="card podium-card {{ 'card-sage' if loop.index == 1 else '' }}">
+          <div class="podium-rank rank-{{ loop.index }}">#{{ loop.index }}</div>
+          <h3 style="margin: 0 0 4px;">{{ r.name }}</h3>
+          <div style="font-size: 1.75rem; font-weight: 900; color: var(--olive-dark);">{{ r.points }} pts</div>
+          <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">
+            {{ r.attempts }} attempt{{ '' if r.attempts == 1 else 's' }} • {{ r.accuracy }}% accuracy
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Student</th>
+              <th>Total Points</th>
+              <th>Attempts</th>
+              <th>Overall Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+              <tr class="{{ 'highlight-row' if r.id == session.get('user_id') else '' }}">
+                <td><strong>#{{ loop.index }}</strong></td>
+                <td>
+                  <strong>{{ r.name }}</strong>
+                  {% if r.id == session.get('user_id') %}
+                    <span class="badge badge-olive" style="margin-left: 6px;">You</span>
+                  {% endif %}
+                </td>
+                <td><strong>{{ r.points }}</strong></td>
+                <td>{{ r.attempts }}</td>
+                <td>
+                  <span class="progress-track">
+                    <span class="progress-fill" style="width: {{ r.accuracy }}%;"></span>
+                  </span>
+                  <strong>{{ r.accuracy }}%</strong>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <div class="card">
+      <p style="margin: 0; color: var(--text-muted);">No quiz attempts recorded yet. Complete a quiz to claim the #1 spot!</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

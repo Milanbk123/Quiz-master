@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard — QuizMaster{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-head">
+    <div>
+      <span class="section-tag">STUDENT WORKSPACE</span>
+      <h1>Welcome back, {{ session.get('name') }}</h1>
+    </div>
+    <a href="{{ url_for('leaderboard') }}" class="btn btn-outline">View Leaderboard 🏆</a>
+  </div>
+
+  <div class="grid-4" style="margin-bottom: 34px;">
+    <div class="card stat-card">
+      <div class="stat-label">Available Quizzes</div>
+      <div class="stat-value">{{ quizzes|length }}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Completed Attempts</div>
+      <div class="stat-value">{{ total_attempts }}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Average Score</div>
+      <div class="stat-value">{{ avg_percent }}%</div>
+    </div>
+    <div class="card stat-card card-sage">
+      <div class="stat-label">Personal Best</div>
+      <div class="stat-value">{{ best_percent }}%</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 42px;">
+    <span class="section-tag">ACTIVE QUIZZES</span>
+    <h2 style="margin: 0 0 14px;">Choose a quiz to start</h2>
+
+    <div class="filter-bar">
+      <a href="{{ url_for('dashboard') }}" class="filter-chip {{ 'active' if not selected_subject else '' }}">All Subjects</a>
+      {% for subj in subjects %}
+        <a href="{{ url_for('dashboard', subject=subj.id) }}" class="filter-chip {{ 'active' if selected_subject == (subj.id|string) else '' }}">
+          {{ subj.name }}
+        </a>
+      {% endfor %}
+    </div>
+
+    {% if quizzes %}
+      <div class="grid-3">
+        {% for qz in quizzes %}
+          <div class="card card-hover quiz-card">
+            <div>
+              <div class="quiz-meta">
+                <span class="badge badge-olive">{{ qz.subject_name }}</span>
+                <span class="badge badge-dark">⏱ {{ qz.duration_minutes }} min</span>
+                <span class="badge badge-muted">{{ qz.question_count }} Qs</span>
+              </div>
+              <h3>{{ qz.title }}</h3>
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">
+                Randomized question order with automatic server-side evaluation.
+              </p>
+            </div>
+            <div>
+              <a href="{{ url_for('quiz', quiz_id=qz.id) }}" class="btn btn-primary" style="width: 100%;">
+                Start Timed Quiz →
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card">
+        <p style="margin: 0; color: var(--text-muted);">No active quizzes match this subject right now.</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <div style="margin-bottom: 40px;">
+    <span class="section-tag">RECENT HISTORY</span>
+    <h2 style="margin: 0 0 14px;">Your quiz attempts</h2>
+
+    <div class="card">
+      {% if attempts %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Quiz</th>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in attempts %}
+                {% set pct = ((a.score / a.total) * 100)|round|int if a.total else 0 %}
+                <tr>
+                  <td><strong>{{ a.title }}</strong></td>
+                  <td><span class="badge badge-olive">{{ a.subject_name }}</span></td>
+                  <td><strong>{{ a.score }} / {{ a.total }}</strong></td>
+                  <td>
+                    <span class="progress-track">
+                      <span class="progress-fill" style="width: {{ pct }}%;"></span>
+                    </span>
+                    <strong>{{ pct }}%</strong>
+                  </td>
+                  <td style="color: var(--text-muted); font-size: 0.86rem;">{{ a.created_at }}</td>
+                  <td>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                      <a href="{{ url_for('result', attempt_id=a.id) }}" class="btn btn-outline btn-sm">Review</a>
+                      <a href="{{ url_for('download', attempt_id=a.id) }}" class="btn btn-olive btn-sm">CSV</a>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="margin: 0; color: var(--text-muted);">You haven't completed a quiz yet. Start one above to see your score history!</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

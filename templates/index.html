@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}QuizMaster — Learn • Practise • Measure your progress{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="section-tag">B.TECH CSE • PROJECT PRESENTATION &amp; LIVE APP</span>
+      <h1 class="hero-title">QUIZMASTER</h1>
+      <p class="hero-sub">Online Quiz Application</p>
+      <div class="hero-tagline">
+        <span>Learn</span>
+        <span style="color: var(--olive);">•</span>
+        <span>Practise</span>
+        <span style="color: var(--olive);">•</span>
+        <span>Measure your progress</span>
+      </div>
+
+      <div class="hero-actions">
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Open Dashboard →</a>
+          <a href="{{ url_for('leaderboard') }}" class="btn btn-outline">View Leaderboard</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-primary">Start Practising →</a>
+          <a href="{{ url_for('register') }}" class="btn btn-lime">Create Student Account</a>
+        {% endif %}
+      </div>
+
+      <div class="hero-metrics">
+        <div>
+          <div class="metric-val">{{ stats.quizzes }}</div>
+          <div class="metric-lbl">Active Quizzes</div>
+        </div>
+        <div>
+          <div class="metric-val">{{ stats.questions }}</div>
+          <div class="metric-lbl">Curated Questions</div>
+        </div>
+        <div>
+          <div class="metric-val">≤ 10 min</div>
+          <div class="metric-lbl">Timed Sessions</div>
+        </div>
+        <div>
+          <div class="metric-val">{{ stats.attempts }}</div>
+          <div class="metric-lbl">Recorded Attempts</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="circle-lime"></div>
+      <div class="circle-sage"></div>
+      <div class="circle-olive"></div>
+
+      <div class="hero-preview-card">
+        <div class="preview-header">
+          <span class="badge badge-olive">Programming • Q3/6</span>
+          <span class="timer-chip">⏱ 09:42</span>
+        </div>
+        <div style="font-weight: 800; font-size: 1.02rem; margin-bottom: 12px;">
+          Which Werkzeug helper securely verifies a hashed user password?
+        </div>
+        <div class="preview-opt">
+          <span>A. verify_password()</span>
+        </div>
+        <div class="preview-opt active">
+          <span>B. check_password_hash()</span>
+          <span>✓</span>
+        </div>
+        <div class="preview-opt">
+          <span>C. decode_hash()</span>
+        </div>
+        <div style="margin-top: 14px; font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">
+          Server-side scoring • Answers never exposed to client
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="section-tag">01 / INTRODUCTION</span>
+    <h2 class="section-title">The problem we want to solve</h2>
+    <p class="section-subtitle">Traditional quiz activities can be difficult to manage, evaluate and track consistently.</p>
+
+    <div class="grid-3">
+      <div class="card card-hover">
+        <div class="card-num">01</div>
+        <h3 style="margin: 0 0 8px;">Manual evaluation</h3>
+        <p style="margin: 0; color: var(--text-muted);">Checking answers manually takes time and can lead to delays in sharing results.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="card-num">02</div>
+        <h3 style="margin: 0 0 8px;">Limited progress tracking</h3>
+        <p style="margin: 0; color: var(--text-muted);">Students may not have one place to review previous attempts and scores.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="card-num">03</div>
+        <h3 style="margin: 0 0 8px;">Engagement</h3>
+        <p style="margin: 0; color: var(--text-muted);">A simple, interactive practice experience can help learners stay motivated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 20px;">
+  <div class="container">
+    <span class="section-tag">02 / OBJECTIVES</span>
+    <h2 class="section-title">What QuizMaster aims to deliver</h2>
+    <p class="section-subtitle">A focused platform for students and administrators.</p>
+
+    <div class="grid-3">
+      <div class="card card-hover">
+        <div class="card-num">01</div>
+        <h3 style="margin: 0 0 6px;">Easy access</h3>
+        <p style="margin: 0; color: var(--text-muted);">Provide student registration and secure login.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="card-num">02</div>
+        <h3 style="margin: 0 0 6px;">Quiz management</h3>
+        <p style="margin: 0; color: var(--text-muted);">Allow administrators to create quizzes and manage questions.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="card-num">03</div>
+        <h3 style="margin: 0 0 6px;">Timed practice</h3>
+        <p style="margin: 0; color: var(--text-muted);">Show a live countdown up to 10 minutes during quiz attempts.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="card-num">04</div>
+        <h3 style="margin: 0 0 6px;">Automatic scoring</h3>
+        <p style="margin: 0; color: var(--text-muted);">Evaluate submitted answers accurately on the server.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="card-num">05</div>
+        <h3 style="margin: 0 0 6px;">Progress visibility</h3>
+        <p style="margin: 0; color: var(--text-muted);">Show instant results, quiz history, and global leaderboard.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="card-num">06</div>
+        <h3 style="margin: 0 0 6px;">Exportable results</h3>
+        <p style="margin: 0; color: var(--text-muted);">Allow students to download a CSV result summary anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 20px;">
+  <div class="container">
+    <span class="section-tag">03 / USER ROLES</span>
+    <h2 class="section-title">Two roles, one learning space</h2>
+    <p class="section-subtitle">Each role sees the tools relevant to their tasks.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3 style="margin: 0 0 12px;">STUDENT</h3>
+        <ul style="margin: 0; padding-left: 20px; color: var(--text-muted); line-height: 1.85;">
+          <li>Register and sign in securely</li>
+          <li>Filter and view available active quizzes</li>
+          <li>Answer randomized questions with a live countdown timer</li>
+          <li>See instant score breakdown and attempt history</li>
+          <li>Compete on the leaderboard and download CSV summaries</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3 style="margin: 0 0 12px;">ADMIN</h3>
+        <ul style="margin: 0; padding-left: 20px; color: var(--text-muted); line-height: 1.85;">
+          <li>Access the dedicated Admin overview dashboard</li>
+          <li>Create quizzes and set durations (1–10 minutes)</li>
+          <li>Organize quizzes by subject categories</li>
+          <li>Add, review, and manage question banks directly in the UI</li>
+          <li>Toggle quiz availability active or paused in one click</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 20px;">
+  <div class="container">
+    <span class="section-tag">04 / WORKFLOW</span>
+    <h2 class="section-title">How a quiz attempt works</h2>
+    <p class="section-subtitle">The application follows a clear sequence from sign-in to result.</p>
+
+    <div class="grid-5">
+      <div class="card step-card">
+        <div class="card-num">01</div>
+        <h3>Sign in</h3>
+        <p>Student authenticates</p>
+      </div>
+      <div class="card step-card">
+        <div class="card-num">02</div>
+        <h3>Choose quiz</h3>
+        <p>Select an active quiz</p>
+      </div>
+      <div class="card step-card">
+        <div class="card-num">03</div>
+        <h3>Answer</h3>
+        <p>Randomized order &amp; timer</p>
+      </div>
+      <div class="card step-card">
+        <div class="card-num">04</div>
+        <h3>Submit</h3>
+        <p>Checked server-side</p>
+      </div>
+      <div class="card step-card">
+        <div class="card-num">05</div>
+        <h3>Review</h3>
+        <p>Score saved &amp; exported</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 20px;">
+  <div class="container">
+    <span class="section-tag">05 / ARCHITECTURE &amp; SECURITY</span>
+    <h2 class="section-title">High-level system architecture</h2>
+    <p class="section-subtitle">The browser communicates with Flask; Flask reads and writes data via parameterized SQL.</p>
+
+    <div class="arch-stack">
+      <div class="card arch-layer">
+        <span class="section-tag" style="margin: 0;">USER / BROWSER</span>
+        <strong>HTML5 • CSS3 • Vanilla JavaScript Timer</strong>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="card card-sage arch-layer">
+        <span class="section-tag" style="margin: 0;">FLASK APPLICATION</span>
+        <strong>Authentication • Quiz Routes • Server-Side Evaluation</strong>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="card arch-layer">
+        <span class="section-tag" style="margin: 0;">RELATIONAL DATABASE</span>
+        <strong>Users • Subjects • Quizzes • Questions • Attempts</strong>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 28px;">
+      <div class="card">
+        <h3 style="margin: 0 0 6px;">Password hashing</h3>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">Passwords are stored using Werkzeug cryptographic hashes rather than plain text.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin: 0 0 6px;">Parameterized SQL</h3>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">All user inputs are bound as SQL query parameters to prevent SQL injection.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin: 0 0 6px;">Server-side scoring</h3>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">Correct options remain strictly on the backend and are never exposed in quiz HTML.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="conclusion-banner">
+    <span class="section-tag">QUIZMASTER • READY TO PRACTISE</span>
+    <h2>Make learning measurable.</h2>
+    <p>QuizMaster brings timed quiz practice, automatic evaluation, and progress visibility together in one clean web application.</p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-lime">Go to Your Dashboard →</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-lime">Sign In Now →</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.28);">Register Student</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

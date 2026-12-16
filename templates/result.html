@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result — QuizMaster{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="card result-hero">
+    <span class="section-tag">ATTEMPT SUMMARY • {{ attempt.subject_name }}</span>
+    <h1 style="margin: 0 0 6px;">{{ attempt.title }}</h1>
+    <p style="margin: 0 0 22px; color: var(--text-muted);">
+      Submitted by <strong>{{ attempt.name }}</strong> • {{ attempt.created_at }}
+    </p>
+
+    <div class="score-ring" style="--pct: {{ percent }};">
+      <div class="score-ring-inner">
+        <div class="score-ring-pct">{{ percent }}%</div>
+        <div class="score-ring-sub">{{ attempt.score }} / {{ attempt.total }} correct</div>
+      </div>
+    </div>
+
+    {% if percent >= 80 %}
+      <span class="badge badge-dark" style="font-size: 0.9rem; padding: 7px 16px;">Outstanding Performance!</span>
+    {% elif percent >= 50 %}
+      <span class="badge badge-olive" style="font-size: 0.9rem; padding: 7px 16px;">Good Effort — Keep Practising!</span>
+    {% else %}
+      <span class="badge badge-muted" style="font-size: 0.9rem; padding: 7px 16px;">Review &amp; Try Again!</span>
+    {% endif %}
+
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
+      <a href="{{ url_for('download', attempt_id=attempt.id) }}" class="btn btn-lime">Download CSV Summary ↓</a>
+      <a href="{{ url_for('leaderboard') }}" class="btn btn-outline">View Leaderboard</a>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
