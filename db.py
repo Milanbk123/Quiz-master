@@ -1,5 +1,6 @@
 import os
 import sqlite3
+import tempfile
 from werkzeug.security import generate_password_hash
 
 try:
@@ -13,7 +14,12 @@ except ImportError:
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SQLITE_PATH = os.path.join(BASE_DIR, "quizmaster.db")
+_default_sqlite_dir = (
+    tempfile.gettempdir()
+    if (os.getenv("VERCEL") or not os.access(BASE_DIR, os.W_OK))
+    else BASE_DIR
+)
+SQLITE_PATH = os.path.join(_default_sqlite_dir, "quizmaster.db")
 _sqlite_ready = False
 
 
